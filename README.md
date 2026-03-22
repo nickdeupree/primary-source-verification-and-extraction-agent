@@ -1,24 +1,25 @@
-# TMDB Semantic Reasoner (Next.js + Watsonx)
+# Primary Source Verification and Extraction Agent (Next.js + Watsonx)
 
-A small Next.js + shadcn/ui prototype for a chat UI that forwards user messages to an IBM watsonx deployment and displays assistant responses. It's a semantic reasoning playground for querying text, with built-in markdown formatting and safe HTML sanitization.
+An AI agent that accepts a topic or technology input and tries to find and extract a primary source answer with evidence. This app demonstrates a flow for validating claims against source text, marking verified results with `Primary Source Verified:`, and surfacing details from the LLM.
 
-> Note: current codebase uses IBM watsonx (API key + deployment URL) as the backend LLM service. The app name references a planned TMDB integration pattern, but this code is a generic semantic chat agent skeleton.
+> This project’s API path targets IBM watsonx via environment-backed IAM credentials. It uses a simple inference pipeline, plus client-side markdown rendering and sanitization.
 
 ## Features
 
-- Conversational chat UI with message history and new chat reset
-- Client-side markdown rendering with `react-markdown` + `remark-gfm` + `rehype-sanitize`
-- Watsonx api integration using `app/api/chat/route.ts`
-- Progressive assistant response normalization (multiple possible response shapes / streaming handling)
-- Shadcn UI components with responsive layout
+- User query input for topic/technology primary source extraction
+- Chat UI with message history and reset support
+- Response source detection and normalized assistant output (`Primary Source Verified:`)
+- Client rendering with `react-markdown`, `remark-gfm`, and `rehype-sanitize`
+- Backend Watsonx interaction in `app/api/chat/route.ts`
+- Robust response parsing (JSON + SSE fallback for varying watsonx payloads)
 
 ## Tech stack
 
 - Next.js 16 (App Router)
 - React 19, TypeScript
-- shadcn/ui (Card, Input, Button, ScrollArea)
-- Tailwind CSS + Auto theme support
-- IBM watsonx + IAM token flow
+- shadcn/ui components (Card, Input, Button, ScrollArea)
+- Tailwind CSS
+- IBM watsonx + IAM token retrieval flow
 
 ## Requirements
 
@@ -42,7 +43,7 @@ Supported env var names:
 ## Quick start
 
 ```bash
-cd tmdb-semantic-reasoner
+cd primary-source-verification-and-extraction-agent
 npm install
 npm run dev
 ```
